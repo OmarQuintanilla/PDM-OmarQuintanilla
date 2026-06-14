@@ -14,13 +14,13 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.pdm0126.labo4.model.Task
 import com.example.pdm0126.labo4.ui.components.CreateTaskDialog
 import com.example.pdm0126.labo4.ui.components.TaskCard
@@ -28,7 +28,7 @@ import com.example.pdm0126.labo4.ui.components.TaskCard
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TaskListScreen(viewModel: TaskViewModel) {
-    val tasks by viewModel.tasks.collectAsState()
+    val tasks by viewModel.tasks.collectAsStateWithLifecycle()
     var showDialog by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -52,15 +52,23 @@ fun TaskListScreen(viewModel: TaskViewModel) {
             CreateTaskDialog(
                 onDismiss = { showDialog = false },
                 onTaskCreated = { newTitle, newDescription ->
-                    val newTask = Task(
-                        id = tasks.size + 1,
-                        title = newTitle,
-                        description = newDescription
-                    )
-                    viewModel.addTask(newTask)
+                    crearNuevaTarea(viewModel, newTitle, newDescription)
                     showDialog = false
                 }
             )
         }
     }
+}
+
+private fun crearNuevaTarea(
+    viewModel: TaskViewModel,
+    title: String,
+    description: String
+) {
+    val newTask = Task(
+        id = 0,
+        title = title.trim(),
+        description = description.trim()
+    )
+    viewModel.addTask(newTask)
 }

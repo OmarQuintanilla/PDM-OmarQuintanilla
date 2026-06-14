@@ -10,20 +10,19 @@ import androidx.navigation3.ui.NavDisplay
 import com.example.pdm0126.labo4.screen.TaskListScreen
 import com.example.pdm0126.labo4.screen.TaskViewModel
 
-// uso object porque como solo es una pantalla, solo necesito una instancia
 @Serializable
 object TaskListRoute : NavKey
 
 @Composable
 fun AppNavigation() {
     val backStack = rememberNavBackStack(TaskListRoute)
-    val viewModel: TaskViewModel = viewModel()
 
     NavDisplay(
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },
         entryProvider = entryProvider {
             entry<TaskListRoute> {
+                val viewModel: TaskViewModel = viewModel(factory = TaskViewModel.Factory)
                 TaskListScreen(viewModel = viewModel)
             }
         }
